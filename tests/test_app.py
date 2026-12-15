@@ -3,6 +3,20 @@ from fastapi.testclient import TestClient
 from src import app as app_module
 
 
+def test_get_activities_includes_participants_and_new_activities():
+    with TestClient(app_module.app) as client:
+        response = client.get("/activities")
+
+    assert response.status_code == 200
+    activities = response.json()
+    assert "Basketball Team" in activities
+    assert activities["Basketball Team"]["participants"] == []
+    assert activities["Chess Club"]["participants"] == [
+        "michael@mergington.edu",
+        "daniel@mergington.edu",
+    ]
+
+
 def test_signup_rejects_duplicate_participant(monkeypatch):
     participants = ["student@mergington.edu"]
     monkeypatch.setattr(

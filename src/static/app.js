@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const participantsHeading = document.createElement("p");
         participantsHeading.className = "participants-heading";
-        participantsHeading.textContent = "Participants";
+        participantsHeading.textContent = `Participants (${details.participants.length})`;
         activityCard.appendChild(participantsHeading);
 
         if (details.participants.length === 0) {
