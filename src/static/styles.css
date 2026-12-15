@@ -92,6 +92,10 @@ section h3 {
   overflow-wrap: anywhere;
 }
 
+.participant-item span {
+  min-width: 0;
+}
+
 .remove-participant-button {
   flex: 0 0 auto;
   padding: 2px 8px;
